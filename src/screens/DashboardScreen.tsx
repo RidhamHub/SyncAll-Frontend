@@ -199,7 +199,7 @@ const DashboardScreen = () => {
                   <View style={styles.notifTextContainer}>
                     <Text style={styles.notifItemTitle}>{event.title}</Text>
                     <Text style={styles.notifItemTime}>
-                      {new Date(event.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      {new Date(event.date).toLocaleDateString([], { month: 'short', day: 'numeric' })} at {new Date(event.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </Text>
                   </View>
                 </View>

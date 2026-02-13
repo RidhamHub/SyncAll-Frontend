@@ -54,6 +54,13 @@ const EventCard: React.FC<EventCardProps> = ({ event, onPress, onDelete, isLast 
   };
 
   const timeData = formatTime(eventDate);
+  const formatDate = (date: Date) => {
+    return date.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric'
+    });
+  };
 
   return (
     <TouchableOpacity
@@ -84,6 +91,10 @@ const EventCard: React.FC<EventCardProps> = ({ event, onPress, onDelete, isLast 
           )}
         </View>
         <View style={styles.detailsContainer}>
+          <View style={styles.detailItem}>
+            <Ionicons name="calendar-outline" size={12} color="#94a3b8" style={{ marginRight: 4 }} />
+            <Text style={styles.description} numberOfLines={1}>{formatDate(eventDate)}</Text>
+          </View>
           {event.location ? (
             <View style={styles.detailItem}>
               <Ionicons name="location-outline" size={12} color="#94a3b8" style={{ marginRight: 4 }} />
@@ -96,9 +107,6 @@ const EventCard: React.FC<EventCardProps> = ({ event, onPress, onDelete, isLast 
               <Text style={styles.description} numberOfLines={1}>{event.description}</Text>
             </View>
           ) : null}
-          {!event.location && !event.description && (
-            <Text style={styles.description}>No details</Text>
-          )}
         </View>
       </View>
 
