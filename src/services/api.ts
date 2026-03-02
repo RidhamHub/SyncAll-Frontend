@@ -2,29 +2,25 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 
 // API Base URL Configuration
-// For iOS Simulator: use 'http://localhost:5000/api'
-// For Android Emulator: use 'http://10.0.2.2:5000/api'
-// For Physical Device: use 'http://YOUR_COMPUTER_IP:5000/api' (e.g., 'http://192.168.1.100:5000/api')
-// Find your IP: Windows (ipconfig) | Mac/Linux (ifconfig)
+// Production backend is deployed on Render: https://syncall-backend.onrender.com
+//
+// For local development, comment out the PRODUCTION_API_URL line below and
+// uncomment the appropriate local URL:
+//   - iOS Simulator:    'http://localhost:5000/api'
+//   - Android Emulator: 'http://10.0.2.2:5000/api'
+//   - Physical Device:  'http://<YOUR_COMPUTER_IP>:5000/api'
 
-// IMPORTANT: For physical device, replace 'YOUR_COMPUTER_IP' with your actual IP address
-// Your current detected IP is '192.168.1.6'
-const PHYSICAL_DEVICE_IP = '192.168.1.6'; 
+const PRODUCTION_API_URL = 'https://syncall-backend.onrender.com/api';
 
 const getApiBaseUrl = () => {
-  if (__DEV__) {
-    // If you've set your IP above, we'll use it for all platforms in dev
-    // This ensures physical devices (iPhone/Android) can connect to the server
-    if (PHYSICAL_DEVICE_IP && PHYSICAL_DEVICE_IP !== 'YOUR_COMPUTER_IP') {
-      return `http://${PHYSICAL_DEVICE_IP}:5000/api`;
-    }
+  // Always use the deployed Render backend
+  return PRODUCTION_API_URL;
 
-    if (Platform.OS === 'android') {
-      return 'http://10.0.2.2:5000/api'; // Android Emulator
-    }
-    return 'http://localhost:5000/api'; // iOS Simulator / Web
-  }
-  return 'https://your-production-api.com/api'; // Production
+  // Uncomment below for local development:
+  // if (Platform.OS === 'android') {
+  //   return 'http://10.0.2.2:5000/api'; // Android Emulator
+  // }
+  // return 'http://localhost:5000/api'; // iOS Simulator / Web
 };
 
 const API_BASE_URL = getApiBaseUrl();

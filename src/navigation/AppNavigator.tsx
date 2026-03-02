@@ -7,6 +7,7 @@ import { useAppDispatch, useAppSelector } from '../redux/hooks';
 import { loadUser } from '../redux/slices/authSlice';
 import { RootStackParamList } from '../types';
 import { Ionicons } from '@expo/vector-icons';
+import LoadingSpinner from '../components/LoadingSpinner';
 
 // Screens
 import LoginScreen from '../screens/auth/LoginScreen';
@@ -134,7 +135,11 @@ const AppNavigator = () => {
   }, [dispatch]);
 
   if (loading) {
-    return null;
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#fff' }}>
+        <LoadingSpinner />
+      </View>
+    );
   }
 
   return (

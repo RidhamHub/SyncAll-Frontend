@@ -60,9 +60,10 @@ const TasksScreen = () => {
     );
   };
 
-  const filteredEvents = selectedCategory
+  const filteredEvents = (selectedCategory
     ? events.filter((event) => event.category === selectedCategory)
-    : events;
+    : events
+  ).slice().sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
   const categories: ('School' | 'Work' | 'Personal')[] = ['School', 'Work', 'Personal'];
 
