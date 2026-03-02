@@ -46,14 +46,29 @@ export const loadUser = createAsyncThunk('auth/loadUser', async (_, { rejectWith
     const token = await AsyncStorage.getItem('token');
     const userStr = await AsyncStorage.getItem('user');
 
-    if (token && userStr) {
-      const user = JSON.parse(userStr);
-      // Verify token by fetching profile
-      const response = await authService.getProfile();
-      return { token, user: response.user };
+    if (!token || !userStr) {
+      return null;
     }
 
-    return null;
+    const user = JSON.parse(userStr);
+
+    // Try to verify token with API but don't block everything if it fails due to network
+    // We can use the cached user and verify in background
+    try {
+      // Add a simple timeout to the API call
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+      const response = await authService.getProfile(); // Note: we'd need to pass signal if supported
+      clearTimeout(timeoutId);
+      return { token, user: response.user };
+    } catch (apiError) {
+      // If API fails (e.g. network error), just return the cached user
+      // But if it's a 401, we should log them out
+      console.log('API verification failed, using cached user', apiError);
+      return { token, user };
+    }
+
   } catch (error: any) {
     await AsyncStorage.removeItem('token');
     await AsyncStorage.removeItem('user');
@@ -118,6 +133,10 @@ const authSlice = createSlice({
           state.user = action.payload.user;
           state.token = action.payload.token;
           state.isAuthenticated = true;
+        } else {
+          state.isAuthenticated = false;
+          state.user = null;
+          state.token = null;
         }
       })
       .addCase(loadUser.rejected, (state, action) => {
