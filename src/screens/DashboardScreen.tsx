@@ -10,6 +10,7 @@ import {
   Platform,
   Modal,
   Dimensions,
+  Image,
 } from 'react-native';
 import { useAppDispatch, useAppSelector } from '../redux/hooks';
 import { fetchEvents } from '../redux/slices/eventSlice';
@@ -160,17 +161,29 @@ const DashboardScreen = () => {
           <MaterialCommunityIcons name="calendar-clock" size={32} color="#1e293b" />
           <Text style={styles.logoText}>SyncAll</Text>
         </View>
-        <TouchableOpacity
-          style={styles.notificationBtn}
-          onPress={() => setShowNotifications(true)}
-        >
-          <Ionicons name="notifications" size={24} color="#3b82f6" />
-          {events.length > 0 && (
-            <View style={styles.badge}>
-              <Text style={styles.badgeText}>{events.slice(0, 5).length}</Text>
-            </View>
-          )}
-        </TouchableOpacity>
+        <View style={styles.headerRight}>
+          <TouchableOpacity
+            style={styles.syncBtn}
+            onPress={() => { }}
+          >
+            <Image
+              source={require('../../assets/syncall_logo.png')}
+              style={styles.syncBtnImage}
+              resizeMode="contain"
+            />
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.notificationBtn}
+            onPress={() => setShowNotifications(true)}
+          >
+            <Ionicons name="notifications" size={24} color="#3b82f6" />
+            {events.length > 0 && (
+              <View style={styles.badge}>
+                <Text style={styles.badgeText}>{events.slice(0, 5).length}</Text>
+              </View>
+            )}
+          </TouchableOpacity>
+        </View>
       </View>
 
       {/* Notifications Modal */}
@@ -396,6 +409,29 @@ const styles = StyleSheet.create({
     color: '#1e3a8a',
     marginLeft: 6,
     letterSpacing: -0.5,
+  },
+  headerRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  syncBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    backgroundColor: '#fff',
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 4,
+    shadowColor: '#3b82f6',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    marginRight: 10,
+    overflow: 'hidden',
+  },
+  syncBtnImage: {
+    width: '100%',
+    height: '100%',
   },
   notificationBtn: {
     width: 44,
