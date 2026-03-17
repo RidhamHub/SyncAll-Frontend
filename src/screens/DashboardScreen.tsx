@@ -29,6 +29,7 @@ const DashboardScreen = () => {
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [refreshing, setRefreshing] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
+  const [showSyncOptions, setShowSyncOptions] = useState(false);
   const weekSelectorRef = useRef<ScrollView>(null);
 
   useEffect(() => {
@@ -164,7 +165,7 @@ const DashboardScreen = () => {
         <View style={styles.headerRight}>
           <TouchableOpacity
             style={styles.syncBtn}
-            onPress={() => { }}
+            onPress={() => setShowSyncOptions(true)}
           >
             <Image
               source={require('../../assets/syncall_logo.png')}
@@ -185,6 +186,63 @@ const DashboardScreen = () => {
           </TouchableOpacity>
         </View>
       </View>
+
+      {/* Sync Options Modal */}
+      <Modal
+        visible={showSyncOptions}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowSyncOptions(false)}
+      >
+        <TouchableOpacity
+          style={styles.notifOverlay}
+          activeOpacity={1}
+          onPress={() => setShowSyncOptions(false)}
+        >
+          <View style={styles.syncOptionsContent}>
+            <View style={styles.notifHeader}>
+              <Text style={styles.notifTitle}>Sync Options</Text>
+              <TouchableOpacity onPress={() => setShowSyncOptions(false)} style={styles.closeBtn}>
+                <Ionicons name="close" size={20} color="#64748b" />
+              </TouchableOpacity>
+            </View>
+            <View style={styles.syncOptionsContainer}>
+              <TouchableOpacity style={styles.syncOptionBtn} onPress={() => setShowSyncOptions(false)}>
+                <View style={[styles.syncIconContainer, { backgroundColor: '#e0f2fe' }]}>
+                  <MaterialCommunityIcons name="microsoft" size={24} color="#00a4ef" />
+                </View>
+                <View style={styles.syncOptionTextContainer}>
+                  <Text style={styles.syncOptionText}>Microsoft Calendar</Text>
+                  <Text style={styles.syncOptionSubtext}>Connect work schedule</Text>
+                </View>
+                <Ionicons name="chevron-forward" size={20} color="#cbd5e1" />
+              </TouchableOpacity>
+              
+              <TouchableOpacity style={styles.syncOptionBtn} onPress={() => setShowSyncOptions(false)}>
+                <View style={[styles.syncIconContainer, { backgroundColor: '#fef3c7' }]}>
+                  <MaterialCommunityIcons name="school" size={24} color="#f59e0b" />
+                </View>
+                <View style={styles.syncOptionTextContainer}>
+                  <Text style={styles.syncOptionText}>Courselink</Text>
+                  <Text style={styles.syncOptionSubtext}>Import assignments</Text>
+                </View>
+                <Ionicons name="chevron-forward" size={20} color="#cbd5e1" />
+              </TouchableOpacity>
+              
+              <TouchableOpacity style={[styles.syncOptionBtn, styles.syncOptionBtnNoBorder]} onPress={() => setShowSyncOptions(false)}>
+                <View style={[styles.syncIconContainer, { backgroundColor: '#fee2e2' }]}>
+                  <MaterialCommunityIcons name="google" size={24} color="#ea4335" />
+                </View>
+                <View style={styles.syncOptionTextContainer}>
+                  <Text style={styles.syncOptionText}>Google</Text>
+                  <Text style={styles.syncOptionSubtext}>Sync personal events</Text>
+                </View>
+                <Ionicons name="chevron-forward" size={20} color="#cbd5e1" />
+              </TouchableOpacity>
+            </View>
+          </View>
+        </TouchableOpacity>
+      </Modal>
 
       {/* Notifications Modal */}
       <Modal
@@ -754,6 +812,57 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: '#94a3b8',
     paddingVertical: 10,
+  },
+  syncOptionsContent: {
+    width: 320,
+    backgroundColor: '#fff',
+    borderRadius: 24,
+    padding: 20,
+    elevation: 10,
+    shadowRadius: 20,
+  },
+  syncOptionsContainer: {
+    paddingTop: 5,
+  },
+  syncOptionBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: '#f1f5f9',
+  },
+  syncOptionBtnNoBorder: {
+    borderBottomWidth: 0,
+    paddingBottom: 8,
+  },
+  syncIconContainer: {
+    width: 48,
+    height: 48,
+    borderRadius: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 16,
+  },
+  closeBtn: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: '#f1f5f9',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  syncOptionTextContainer: {
+    flex: 1,
+  },
+  syncOptionText: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#1e293b',
+    marginBottom: 4,
+  },
+  syncOptionSubtext: {
+    fontSize: 13,
+    color: '#64748b',
   },
 });
 
